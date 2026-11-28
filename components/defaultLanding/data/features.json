@@ -1,0 +1,26 @@
+[
+  {
+    "name": "AI Employees",
+    "description": "Choose a ready-made employee or create one around a specific role, goal, and way of working."
+  },
+  {
+    "name": "Company Knowledge",
+    "description": "Give employees access to the documents and information they need, scoped to your company."
+  },
+  {
+    "name": "Controlled Actions",
+    "description": "Tools and permissions are enforced by Nexa, with approvals for sensitive actions."
+  },
+  {
+    "name": "Tasks & Execution",
+    "description": "Run work, follow progress, review results, retry failures, and see what needs attention."
+  },
+  {
+    "name": "Memory",
+    "description": "Employees can keep useful context over time while remaining isolated to the right employee and company."
+  },
+  {
+    "name": "Visibility & Control",
+    "description": "Review activity, approvals, usage, and execution history from one simple workspace."
+  }
+]

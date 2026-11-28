@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "product": "Nexa",
+  "releaseSurface": "Nexa Beta UI + Hermes/Chroma Docker",
+  "identityFingerprint": "71e4cd617982e01bcc703a8e2adfbba722294181158521f0e12843cd7d100472",
+  "requiredFiles": [
+    "pages/index.tsx",
+    "public/brand/nexa-logo-lockup.png",
+    "public/brand/nexa-mark.png",
+    "components/shared/ResourceState.tsx",
+    "lib/beta-route-guard.ts",
+    "middleware.ts",
+    "lib/ai-workforce/hermes-client.ts",
+    "pages/api/teams/[slug]/tasks/[taskId]/run.ts",
+    "ops/docker/docker-compose.yml"
+  ],
+  "verifiedAt": "2026-11-28T18:55:16.005Z"
+}

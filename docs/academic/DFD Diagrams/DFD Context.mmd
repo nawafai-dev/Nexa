@@ -1,0 +1,22 @@
+flowchart TB
+    owner["مالك الفريق"]
+    member["عضو الفريق"]
+    nexa(["Nexa\nمنصة إدارة الموظفين الرقميين"])
+    hermes["Hermes / Gemini\nمحرك التنفيذ الافتراضي"]
+    manus["Manus API v2\nخدمة تفويض اختيارية"]
+
+    owner -->|إدارة الفريق والموظفين والصلاحيات| nexa
+    member -->|تعليمات المهمة ومتابعة النتيجة| nexa
+    nexa -->|سياق مهمة مسموح وأوامر التنفيذ| hermes
+    hermes -->|الحالة والنتيجة| nexa
+    nexa -->|مهمة عامة مفوضة بعد تصريح| manus
+    manus -->|الحالة والنتيجة| nexa
+    nexa -->|نتائج وتحديثات| owner
+    nexa -->|نتائج وتحديثات| member
+
+    classDef actor fill:#FFF7DB,stroke:#B7791F,stroke-width:2px,color:#3A2A00;
+    classDef core fill:#E8EEFF,stroke:#3146F5,stroke-width:2.5px,color:#102A56;
+    classDef external fill:#E7F7F2,stroke:#0F766E,stroke-width:2px,color:#123D3A;
+    class owner,member actor;
+    class nexa core;
+    class hermes,manus external;

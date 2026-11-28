@@ -1,0 +1,38 @@
+flowchart TB
+    user["المستخدم\n(User)"]
+    team["الفريق\n(Team)"]
+    member["عضوية الفريق\n(TeamMember)"]
+    employee["الموظف الرقمي\n(DigitalEmployee)"]
+    tool["أداة الموظف\n(EmployeeTool)"]
+    permission["صلاحية الموظف\n(EmployeePermission)"]
+    task["المهمة\n(Task)\nexecutionProvider + status"]
+    execution["سجل التنفيذ\n(TaskExecution)\nrunId + durationMs"]
+    approval["الموافقة\n(Approval)"]
+    knowledge["قاعدة المعرفة\n(KnowledgeBase)"]
+    document["وثيقة المعرفة\n(KnowledgeDocument)"]
+    audit["حدث التدقيق\n(AuditEvent)"]
+    usage["سجل الاستخدام\n(UsageRecord)"]
+
+    user -->|ينضم عبر| member
+    team -->|تضم| member
+    team -->|تمتلك| employee
+    employee -->|تفعّل| tool
+    employee -->|تمنح| permission
+    team -->|تحتوي| task
+    employee -->|ينفذ| task
+    task -->|يسجل| execution
+    task -->|قد يتطلب| approval
+    team -->|تحتوي| knowledge
+    knowledge -->|تضم| document
+    team -->|يسجل| audit
+    task -->|يرتبط بـ| usage
+    team -->|يتتبع| usage
+
+    classDef identity fill:#FFF7DB,stroke:#B7791F,stroke-width:2px,color:#3A2A00;
+    classDef core fill:#E8EEFF,stroke:#3146F5,stroke-width:2px,color:#102A56;
+    classDef governance fill:#E7F7F2,stroke:#0F766E,stroke-width:2px,color:#123D3A;
+    classDef history fill:#F1EAFE,stroke:#7C3AED,stroke-width:2px,color:#351C75;
+    class user,team,member identity;
+    class employee,task core;
+    class tool,permission,knowledge,document,approval governance;
+    class execution,audit,usage history;

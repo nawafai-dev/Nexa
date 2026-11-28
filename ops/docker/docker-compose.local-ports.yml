@@ -1,0 +1,28 @@
+name: nexa-local-agents
+
+services:
+  hermes:
+    image: nousresearch/hermes-agent:latest
+    container_name: nexa-hermes
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:8642:8642'
+    env_file:
+      - ./secrets/hermes.runtime.env
+    volumes:
+      - ./data/hermes:/opt/data
+    command: ['gateway', 'run']
+
+  chroma:
+    image: chromadb/chroma:latest
+    container_name: nexa-chroma
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:8000:8000'
+    environment:
+      IS_PERSISTENT: 'TRUE'
+      PERSIST_DIRECTORY: /chroma/chroma
+      CHROMA_SERVER_HOST: 0.0.0.0
+      CHROMA_SERVER_HTTP_PORT: '8000'
+    volumes:
+      - ./data/chroma:/chroma/chroma

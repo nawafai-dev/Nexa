@@ -1,0 +1,47 @@
+flowchart TB
+    owner["مالك الفريق"]
+    member["عضو الفريق"]
+
+    subgraph nexa["وظائف Nexa"]
+      direction TB
+      subgraph ownerCases["إدارة مالك الفريق"]
+        direction LR
+        manageTeam(("إدارة الفريق والأعضاء"))
+        manageEmployee(("إنشاء موظف رقمي"))
+        grantAccess(("ضبط الأدوات والصلاحيات"))
+        manageKnowledge(("إدارة المعرفة والذاكرة"))
+        reviewApproval(("مراجعة الموافقات"))
+        viewAudit(("عرض السجل والاستخدام"))
+      end
+      subgraph memberCases["تنفيذ عضو الفريق"]
+        direction LR
+        createTask(("إنشاء المهمة"))
+        runHermes(("تشغيل Hermes / Gemini"))
+        delegateManus(("تفويض مهمة عامة إلى Manus"))
+        viewResult(("متابعة الحالة والنتيجة"))
+      end
+    end
+
+    hermes["Hermes / Gemini"]
+    manus["Manus API v2"]
+
+    owner --> manageTeam
+    owner --> manageEmployee
+    owner --> grantAccess
+    owner --> manageKnowledge
+    owner --> reviewApproval
+    owner --> viewAudit
+    member --> createTask
+    member --> viewResult
+    manageEmployee --> grantAccess
+    createTask --> runHermes
+    createTask -. تفويض اختياري بعد تحقق الصلاحية .-> delegateManus
+    runHermes --> hermes
+    delegateManus --> manus
+
+    classDef actor fill:#FFF7DB,stroke:#B7791F,stroke-width:2px,color:#3A2A00;
+    classDef usecase fill:#E8EEFF,stroke:#3146F5,stroke-width:2px,color:#102A56;
+    classDef external fill:#E7F7F2,stroke:#0F766E,stroke-width:2px,color:#123D3A;
+    class owner,member actor;
+    class manageTeam,manageEmployee,grantAccess,manageKnowledge,createTask,runHermes,delegateManus,viewResult,reviewApproval,viewAudit usecase;
+    class hermes,manus external;

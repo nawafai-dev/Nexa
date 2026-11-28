@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1120" viewBox="0 0 1900 1120">
+  <style>
+    .title{font:700 34px 'Noto Sans Arabic','DejaVu Sans',sans-serif;fill:#102A56}
+    .label{font:600 24px 'Noto Sans Arabic','DejaVu Sans',sans-serif;fill:#102A56;text-anchor:middle;dominant-baseline:middle}
+    .small{font:500 20px 'Noto Sans Arabic','DejaVu Sans',sans-serif;fill:#334155;text-anchor:middle}
+    .note{font:500 18px 'Noto Sans Arabic','DejaVu Sans',sans-serif;fill:#7C2D12;text-anchor:middle}
+    .node{fill:#E8EEFF;stroke:#3146F5;stroke-width:3}
+    .decision{fill:#FFF7DB;stroke:#B7791F;stroke-width:3}
+    .external{fill:#F1EAFE;stroke:#7C3AED;stroke-width:3}
+    .error{fill:#FEE2E2;stroke:#B91C1C;stroke-width:3}
+    .arrow{stroke:#334155;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    .dash{stroke:#B91C1C;stroke-width:3;fill:none;stroke-dasharray:9 7;marker-end:url(#arrowRed)}
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#334155"/></marker>
+    <marker id="arrowRed" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#B91C1C"/></marker>
+  </defs>
+  <rect width="1900" height="1120" fill="#FFFFFF"/>
+  <text x="900" y="65" class="title" text-anchor="middle">مخطط النشاط — دورة تنفيذ المهمة في Nexa</text>
+
+  <circle cx="140" cy="170" r="34" class="node"/><text x="140" y="170" class="label" font-size="18">بدء</text>
+  <rect x="250" y="120" rx="12" ry="12" width="250" height="100" class="node"/><text x="375" y="160" class="label">إنشاء المهمة</text><text x="375" y="195" class="small">PENDING</text>
+  <polygon points="680,105 790,170 680,235 570,170" class="decision"/><text x="680" y="160" class="label">اختيار</text><text x="680" y="195" class="label">المحرك</text>
+  <path d="M174 170 H250 M500 170 H570" class="arrow"/>
+
+  <rect x="330" y="360" rx="12" ry="12" width="330" height="125" class="external"/><text x="495" y="405" class="label">Hermes / Gemini</text><text x="495" y="445" class="small">المسار الافتراضي</text>
+  <polygon points="1020,335 1155,422 1020,509 885,422" class="decision"/><text x="1020" y="405" class="label">تفويض Manus</text><text x="1020" y="440" class="label">مصرّح؟</text>
+  <rect x="1300" y="360" rx="12" ry="12" width="310" height="125" class="external"/><text x="1455" y="405" class="label">Manus API v2</text><text x="1455" y="445" class="small">مهمة عامة خاصة</text>
+  <rect x="980" y="560" rx="12" ry="12" width="290" height="90" class="error"/><text x="1125" y="595" class="label">رفض آمن</text><text x="1125" y="625" class="small">ورسالة توضيحية</text>
+  <path d="M630 225 C590 285 520 305 495 360" class="arrow"/><text x="535" y="292" class="note">Hermes</text>
+  <path d="M730 225 C850 270 960 300 1020 335" class="arrow"/><text x="850" y="274" class="note">Manus</text>
+  <path d="M1155 422 H1300" class="arrow"/><text x="1228" y="397" class="note">نعم</text>
+  <path d="M1020 509 V560" class="dash"/><text x="1060" y="545" class="note">لا</text>
+
+  <rect x="620" y="730" rx="12" ry="12" width="560" height="110" class="node"/><text x="900" y="770" class="label">التحقق من المهمة والموظف</text><text x="900" y="810" class="small">وإعداد التعليمات والسياق المصرّح</text>
+  <path d="M495 485 C560 610 690 680 770 730" class="arrow"/>
+  <path d="M1455 485 C1370 610 1120 680 1030 730" class="arrow"/>
+
+  <rect x="190" y="940" rx="12" ry="12" width="245" height="95" class="node"/><text x="312" y="980" class="label">تنفيذ المهمة</text>
+  <rect x="530" y="940" rx="12" ry="12" width="245" height="95" class="node"/><text x="652" y="980" class="label">متابعة الحالة</text>
+  <polygon points="1030,925 1140,987 1030,1049 920,987" class="decision"/><text x="1030" y="977" class="label">اكتمل؟</text>
+  <rect x="1250" y="940" rx="12" ry="12" width="245" height="95" class="node"/><text x="1372" y="970" class="label">حفظ النتيجة</text><text x="1372" y="1005" class="small">والمدة والسجل</text>
+  <rect x="1570" y="940" rx="12" ry="12" width="180" height="95" class="node"/><text x="1660" y="970" class="label">عرض</text><text x="1660" y="1005" class="label">النتيجة</text>
+  <path d="M900 840 V880 H312 V940 M435 987 H530 M775 987 H920 M1140 987 H1250 M1495 987 H1570" class="arrow"/>
+  <path d="M1030 1049 C1030 1090 652 1090 652 1035" class="arrow"/><text x="845" y="1080" class="note">لا: متابعة دورية</text>
+  <circle cx="1835" cy="987" r="20" class="node"/><text x="1835" y="987" class="label" font-size="14">نهاية</text><path d="M1750 987 H1815" class="arrow"/>
+</svg>

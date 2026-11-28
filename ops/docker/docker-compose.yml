@@ -1,0 +1,52 @@
+name: nexa-agent-services
+
+services:
+  caddy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    env_file:
+      - ./secrets/routing.env
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./data/caddy-data:/data
+      - ./data/caddy-config:/config
+    depends_on:
+      - hermes
+      - chroma
+    networks:
+      - edge
+      - agents
+
+  hermes:
+    image: nousresearch/hermes-agent:latest
+    restart: unless-stopped
+    env_file:
+      - ./secrets/hermes.runtime.env
+    volumes:
+      - ./data/hermes:/opt/data
+    command: ['gateway', 'run']
+    networks:
+      - agents
+
+  chroma:
+    image: chromadb/chroma:latest
+    restart: unless-stopped
+    environment:
+      IS_PERSISTENT: 'TRUE'
+      PERSIST_DIRECTORY: /chroma/chroma
+      CHROMA_SERVER_HOST: 0.0.0.0
+      CHROMA_SERVER_HTTP_PORT: '8000'
+    volumes:
+      - ./data/chroma:/chroma/chroma
+    networks:
+      - agents
+
+networks:
+  edge:
+    driver: bridge
+  agents:
+    driver: bridge
+    internal: true

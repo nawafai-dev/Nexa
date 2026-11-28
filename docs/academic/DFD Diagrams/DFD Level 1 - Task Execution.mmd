@@ -1,0 +1,41 @@
+flowchart TB
+    user["عضو الفريق"]
+    p31(["3.1 استقبال طلب التشغيل"])
+    p32(["3.2 التحقق من الفريق والمهمة"])
+    p33(["3.3 التحقق من الموظف والصلاحية"])
+    p34(["3.4 تكوين التعليمات والسياق"])
+    decision{"اختيار المحرك"}
+
+    taskStore[("D3: مهمة / تنفيذ / نتيجة")]
+    employeeStore[("D2: موظف / أداة / صلاحية")]
+    knowledgeStore[("D4: معرفة / ذاكرة")]
+
+    user -->|طلب تشغيل| p31 --> p32 --> p33 --> p34 --> decision
+    taskStore -. تحقق .-> p32
+    employeeStore -. تحقق .-> p33
+    knowledgeStore -. سياق مصرح .-> p34
+
+    hermes["Hermes / Gemini\nالمسار الافتراضي"]
+    manus["Manus API v2\nتفويض مصرح فقط"]
+    p35(["3.5 حفظ الحالة والنتيجة"])
+    result["حالة ونتيجة\nللمستخدم"]
+    auditStore[("D5: تدقيق / استخدام")]
+
+    decision -->|Hermes| hermes
+    decision -->|Manus + MANUS.DELEGATE| manus
+    hermes -->|معرّف تشغيل أو نتيجة| p35
+    manus -->|معرّف مهمة أو نتيجة| p35
+    p35 --> result
+    p35 <--> taskStore
+    p35 <--> auditStore
+
+    classDef actor fill:#FFF7DB,stroke:#B7791F,stroke-width:2px,color:#3A2A00;
+    classDef process fill:#E8EEFF,stroke:#3146F5,stroke-width:2px,color:#102A56;
+    classDef store fill:#E7F7F2,stroke:#0F766E,stroke-width:2px,color:#123D3A;
+    classDef decision fill:#FFF0ED,stroke:#D94801,stroke-width:2px,color:#7C2D12;
+    classDef external fill:#F1EAFE,stroke:#7C3AED,stroke-width:2px,color:#351C75;
+    class user,result actor;
+    class p31,p32,p33,p34,p35 process;
+    class taskStore,employeeStore,knowledgeStore,auditStore store;
+    class decision decision;
+    class hermes,manus external;

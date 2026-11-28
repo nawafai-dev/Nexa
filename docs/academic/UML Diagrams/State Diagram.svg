@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1000" viewBox="0 0 1800 1000">
+  <style>
+    .title{font:700 34px 'Noto Sans Arabic','DejaVu Sans',sans-serif;fill:#102A56}
+    .label{font:600 22px 'Noto Sans Arabic','DejaVu Sans',sans-serif;fill:#102A56;text-anchor:middle;dominant-baseline:middle}
+    .small{font:500 18px 'Noto Sans Arabic','DejaVu Sans',sans-serif;fill:#334155;text-anchor:middle}
+    .edge{font:500 17px 'Noto Sans Arabic','DejaVu Sans',sans-serif;fill:#334155;text-anchor:middle}
+    .state{fill:#F1EAFE;stroke:#7C3AED;stroke-width:3}
+    .success{fill:#E7F7F2;stroke:#0F766E;stroke-width:3}
+    .warning{fill:#FFF7DB;stroke:#B7791F;stroke-width:3}
+    .error{fill:#FEE2E2;stroke:#B91C1C;stroke-width:3}
+    .arrow{stroke:#334155;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    .dash{stroke:#B7791F;stroke-width:3;fill:none;stroke-dasharray:9 7;marker-end:url(#arrow)}
+  </style>
+  <defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#334155"/></marker></defs>
+  <rect width="1800" height="1000" fill="#FFFFFF"/>
+  <text x="900" y="60" class="title" text-anchor="middle">مخطط حالة المهمة — دورة حياة Task في Nexa</text>
+
+  <circle cx="125" cy="210" r="17" fill="#1F2937"/>
+  <rect x="225" y="155" width="245" height="110" rx="15" class="state"/>
+  <text x="347" y="195" class="label">بانتظار التشغيل</text><text x="347" y="230" class="small">PENDING</text>
+  <rect x="590" y="155" width="230" height="110" rx="15" class="state"/>
+  <text x="705" y="195" class="label">بدء التنفيذ</text><text x="705" y="230" class="small">STARTING</text>
+  <rect x="940" y="155" width="230" height="110" rx="15" class="state"/>
+  <text x="1055" y="195" class="label">قيد التنفيذ</text><text x="1055" y="230" class="small">RUNNING</text>
+  <rect x="1290" y="155" width="235" height="110" rx="15" class="success"/>
+  <text x="1407" y="195" class="label">مكتملة</text><text x="1407" y="230" class="small">COMPLETED</text>
+  <circle cx="1660" cy="210" r="25" fill="#FFFFFF" stroke="#1F2937" stroke-width="4"/><circle cx="1660" cy="210" r="13" fill="#1F2937"/>
+  <path d="M142 210 H225 M470 210 H590 M820 210 H940 M1170 210 H1290 M1525 210 H1635" class="arrow"/>
+  <text x="530" y="185" class="edge">تشغيل مصرح</text><text x="880" y="185" class="edge">قبول المحرك</text><text x="1230" y="185" class="edge">نتيجة ناجحة</text>
+
+  <rect x="260" y="580" width="285" height="110" rx="15" class="error"/>
+  <text x="402" y="620" class="label">ملغاة</text><text x="402" y="655" class="small">CANCELLED</text>
+  <circle cx="402" cy="845" r="25" fill="#FFFFFF" stroke="#1F2937" stroke-width="4"/><circle cx="402" cy="845" r="13" fill="#1F2937"/>
+  <path d="M402 690 V820" class="arrow"/>
+  <path d="M347 265 C325 380 360 500 402 580" class="dash"/><text x="280" y="420" class="edge">إلغاء مصرح</text>
+
+  <rect x="700" y="580" width="310" height="110" rx="15" class="warning"/>
+  <text x="855" y="620" class="label">بانتظار موافقة</text><text x="855" y="655" class="small">WAITING_APPROVAL</text>
+  <rect x="1115" y="580" width="235" height="110" rx="15" class="error"/>
+  <text x="1232" y="620" class="label">فشلت</text><text x="1232" y="655" class="small">FAILED</text>
+  <rect x="1455" y="580" width="270" height="110" rx="15" class="warning"/>
+  <text x="1590" y="620" class="label">تحتاج متابعة</text><text x="1590" y="655" class="small">NEEDS_ATTENTION</text>
+
+  <path d="M1055 265 V580" class="arrow"/><text x="1115" y="420" class="edge">أداة حساسة</text>
+  <path d="M855 580 V265" class="arrow"/><text x="805" y="420" class="edge">موافقة</text>
+  <path d="M1170 235 C1200 360 1218 470 1232 580" class="arrow"/><text x="1300" y="425" class="edge">فشل التنفيذ</text>
+  <path d="M1350 635 H1455" class="arrow"/>
+
+  <rect x="675" y="815" width="1050" height="95" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="1200" y="850" class="label">مفتاح القراءة: الأخضر نجاح نهائي، البنفسجي تشغيل، الأصفر قرار أو متابعة، والأحمر توقف أو فشل</text>
+  <text x="1200" y="880" class="small">تظهر مسارات إعادة المحاولة أو التصحيح في منطق Nexa بعد معالجة السبب؛ وعند رفض الموافقة أو فشلها تنتقل المهمة إلى حالة تحتاج متابعة.</text>
+</svg>

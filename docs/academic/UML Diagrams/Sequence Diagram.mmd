@@ -1,0 +1,35 @@
+sequenceDiagram
+    actor user as عضو الفريق
+    participant nexa as Nexa (واجهة وخادم)
+    participant db as PostgreSQL
+    participant hermes as Hermes / Gemini
+    participant manus as Manus API v2
+
+    user->>nexa: إنشاء مهمة واختيار المحرك
+    nexa->>db: حفظ المهمة بحالة PENDING
+    user->>nexa: طلب تشغيل المهمة
+    nexa->>db: تحقق العضوية والموظف والأدوات والصلاحيات
+    nexa->>db: تحديث الحالة إلى STARTING
+
+    alt المسار الافتراضي: Hermes / Gemini
+        nexa->>hermes: إنشاء تشغيل بالتعليمات والسياق المصرح
+        hermes-->>nexa: معرّف تشغيل وحالة RUNNING
+    else التفويض الاختياري: Manus
+        nexa->>nexa: تحقق manus_delegate وMANUS.DELEGATE
+        nexa->>manus: إنشاء مهمة عامة خاصة
+        manus-->>nexa: معرّف مهمة وحالة running
+    end
+
+    nexa->>db: إنشاء TaskExecution وتسجيل RUNNING
+    loop متابعة حالة التشغيل
+        user->>nexa: عرض الحالة أو النتيجة
+        alt Hermes / Gemini
+            nexa->>hermes: قراءة حالة التشغيل
+            hermes-->>nexa: حالة ونتيجة
+        else Manus
+            nexa->>manus: قراءة حالة ورسائل المهمة
+            manus-->>nexa: حالة ونتيجة
+        end
+        nexa->>db: تحديث النتيجة والمدة والاستخدام
+    end
+    nexa-->>user: نتيجة مكتملة أو حالة تحتاج متابعة

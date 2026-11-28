@@ -1,0 +1,18 @@
+[
+  {
+    "question": "What is Nexa?",
+    "answer": "Nexa is a workspace where companies create and run AI digital employees to handle real business tasks."
+  },
+  {
+    "question": "Can I create my own employee?",
+    "answer": "Yes. You can start from a Nexa template or create a custom employee with its own role, goal, instructions, tools, permissions, knowledge, and memory."
+  },
+  {
+    "question": "How does Nexa control sensitive actions?",
+    "answer": "Tools are checked by Nexa's backend permission layer, and sensitive actions can require an approval before execution."
+  },
+  {
+    "question": "Is my company's knowledge shared with other companies?",
+    "answer": "No. Nexa is designed around tenant isolation so company knowledge, employees, tasks, memory, and activity remain scoped to the company."
+  }
+]

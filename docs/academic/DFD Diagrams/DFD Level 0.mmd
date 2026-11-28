@@ -1,0 +1,50 @@
+flowchart TB
+    owner["مالك الفريق"]
+    member["عضو الفريق"]
+
+    subgraph platform["منصة Nexa"]
+      direction TB
+      p1(["1. إدارة الفريق والصلاحيات"])
+      p2(["2. إدارة الموظفين الرقميين"])
+      p3(["3. إدارة المهمة والتنفيذ"])
+      p4(["4. إدارة المعرفة والذاكرة"])
+      p5(["5. المتابعة والتدقيق"])
+    end
+
+    d1[("D1: الفريق والأعضاء")]
+    d2[("D2: الموظفون والأدوات والصلاحيات")]
+    d3[("D3: المهام والتنفيذ والنتائج")]
+    d4[("D4: المعرفة والذاكرة")]
+    d5[("D5: التدقيق والاستخدام والتنبيهات")]
+    hermes["Hermes / Gemini"]
+    manus["Manus API v2\nعند التفويض المصرح"]
+
+    owner -->|فريق وأعضاء وأدوار| p1
+    member -->|إنشاء مهمة ومراجعة النتيجة| p3
+    owner -->|تعريف موظف وأدوات وصلاحيات| p2
+    owner -->|وثائق ومعرفة مسموحة| p4
+
+    p1 <--> d1
+    p2 <--> d2
+    p3 <--> d2
+    p3 <--> d3
+    p4 <--> d4
+    p5 <--> d5
+    p4 -->|سياق معرفي مصرح| p3
+    p3 -->|تحديث حالة وسجل| p5
+
+    p3 -->|تنفيذ افتراضي| hermes
+    hermes -->|حالة ونتيجة| p3
+    p3 -->|مهمة عامة اختيارية| manus
+    manus -->|حالة ونتيجة| p3
+    p5 -->|نتيجة أو تنبيه| owner
+    p5 -->|نتيجة أو تنبيه| member
+
+    classDef actor fill:#FFF7DB,stroke:#B7791F,stroke-width:2px,color:#3A2A00;
+    classDef process fill:#E8EEFF,stroke:#3146F5,stroke-width:2px,color:#102A56;
+    classDef store fill:#E7F7F2,stroke:#0F766E,stroke-width:2px,color:#123D3A;
+    classDef external fill:#F1EAFE,stroke:#7C3AED,stroke-width:2px,color:#351C75;
+    class owner,member actor;
+    class p1,p2,p3,p4,p5 process;
+    class d1,d2,d3,d4,d5 store;
+    class hermes,manus external;

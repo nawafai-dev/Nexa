@@ -1,0 +1,1 @@
+ALTER TABLE "Task" ADD COLUMN "executionProvider" TEXT NOT NULL DEFAULT 'HERMES';

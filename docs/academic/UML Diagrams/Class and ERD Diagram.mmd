@@ -1,0 +1,30 @@
+classDiagram
+    direction TB
+
+    class User["المستخدم (User)"]
+    class Team["الفريق (Team)"]
+    class TeamMember["عضوية الفريق (TeamMember)"]
+    class DigitalEmployee["الموظف الرقمي (DigitalEmployee)"]
+    class EmployeeTool["أداة الموظف (EmployeeTool)"]
+    class EmployeePermission["صلاحية الموظف (EmployeePermission)"]
+    class Task["المهمة (Task)\nالمحرك + الحالة"]
+    class TaskExecution["تنفيذ المهمة (TaskExecution)\nالمعرّف + المدة"]
+    class KnowledgeBase["قاعدة المعرفة (KnowledgeBase)"]
+    class KnowledgeDocument["وثيقة معرفة (KnowledgeDocument)"]
+    class Approval["الموافقة (Approval)"]
+    class AuditEvent["حدث التدقيق (AuditEvent)"]
+    class UsageRecord["سجل الاستخدام (UsageRecord)"]
+
+    User "1" --> "*" TeamMember : ينضم عبر
+    Team "1" --> "*" TeamMember : تضم
+    Team "1" --> "*" DigitalEmployee : تملك
+    Team "1" --> "*" Task : تحتوي
+    Team "1" --> "*" KnowledgeBase : تحتوي
+    Team "1" --> "*" AuditEvent : تسجل
+    DigitalEmployee "1" --> "*" EmployeeTool : تفعّل
+    DigitalEmployee "1" --> "*" EmployeePermission : تمنح
+    DigitalEmployee "1" --> "*" Task : ينفذ
+    Task "1" --> "*" TaskExecution : يسجل
+    Task "1" --> "*" Approval : قد يتطلب
+    Task "1" --> "*" UsageRecord : يتتبع
+    KnowledgeBase "1" --> "*" KnowledgeDocument : تضم

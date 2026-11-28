@@ -1,0 +1,30 @@
+{
+  email {$CADDY_EMAIL}
+}
+
+(common_security) {
+  encode zstd gzip
+  header {
+    -Server
+    X-Content-Type-Options "nosniff"
+    Referrer-Policy "no-referrer"
+  }
+}
+
+{$HERMES_HOSTNAME} {
+  import common_security
+
+  @notNexa not remote_ip {$NEXA_STAGING_EGRESS_IP}
+  respond @notNexa "Forbidden" 403
+
+  reverse_proxy hermes:8642
+}
+
+{$CHROMA_HOSTNAME} {
+  import common_security
+
+  @notNexa not remote_ip {$NEXA_STAGING_EGRESS_IP}
+  respond @notNexa "Forbidden" 403
+
+  reverse_proxy chroma:8000
+}
